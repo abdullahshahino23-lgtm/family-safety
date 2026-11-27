@@ -873,10 +873,11 @@ function syncSosBtn(){
   btn.setAttribute('aria-label', active?'إلغاء الاستغاثة':'زر الاستغاثة — اضغط مطوّلًا للإرسال');
   if(!sosPressing) label.textContent = active ? 'الاستغاثة مفعّلة — اضغط للإلغاء' : 'اضغط مطوّلًا للإرسال';
 }
-function sosPressStart(){
+function sosPressStart(e){
   if(!entered || sosPressing) return;
   const me=members[uid];
   if(me && me.sos) return; /* active SOS: a plain tap (click) cancels it */
+  if(e && e.pointerId!==undefined && sosBtnEl.setPointerCapture){ try{ sosBtnEl.setPointerCapture(e.pointerId); }catch(_){} }
   sosPressing=true;
   sosHoldStart=performance.now();
   const btn=$('#sosBtn'), label=$('#sosLabel');
@@ -927,7 +928,6 @@ const sosBtnEl=$('#sosBtn');
 sosBtnEl.addEventListener('pointerdown', sosPressStart);
 sosBtnEl.addEventListener('pointerup', sosPressEnd);
 sosBtnEl.addEventListener('pointercancel', sosPressEnd);
-sosBtnEl.addEventListener('pointerleave', sosPressEnd);
 sosBtnEl.addEventListener('contextmenu', e=>e.preventDefault());
 sosBtnEl.addEventListener('keydown', e=>{ if((e.key===' '||e.key==='Enter') && !e.repeat) sosPressStart(); });
 sosBtnEl.addEventListener('keyup', e=>{ if(e.key===' '||e.key==='Enter') sosPressEnd(); });
@@ -1041,7 +1041,7 @@ $('#saveZoneBtn').addEventListener('click', async ()=>{
 })();
 </script>
 <!-- fbk: رأيك يهمنا -->
-<div id="fbkWrap" style="position:fixed;bottom:92px;left:14px;z-index:99998;font-family:inherit;direction:rtl">
+<div id="fbkWrap" style="position:fixed;bottom:150px;left:14px;z-index:99998;font-family:inherit;direction:rtl">
 <div id="fbkBox" style="display:none;background:#fff;color:#1d1d1d;border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,.35);padding:16px;width:262px;margin-bottom:10px;border:1px solid rgba(0,0,0,.08)">
 <div style="font-weight:800;font-size:16px;margin-bottom:4px">شاركنا رأيك 💬</div>
 <div style="font-size:13px;color:#666;line-height:1.6;margin-bottom:12px">رأيك في «أمان العائلة» بيساعدنا نطوّره. اختر الطريقة اللي تريحك:</div>
